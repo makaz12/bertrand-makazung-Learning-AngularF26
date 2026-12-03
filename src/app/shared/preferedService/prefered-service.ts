@@ -21,9 +21,9 @@ export class PreferedService {
   private load(){
     try {
       const data = localStorage.getItem(this.storageKey);
-      return data ? JSON.parse(data) : 'bdf7f7';
+      return data ? JSON.parse(data) : 'cadetblue';
     }catch {
-      return 'bdf7f7';
+      return 'cadetblue';
     }
   }
 

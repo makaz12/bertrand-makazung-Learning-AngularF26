@@ -112,3 +112,10 @@ When the user navigates from the detail page to another route, ngOnDestroy runs 
 # localStorage
 I chose to implement a yellow colour background to the whole website because that is  the most prominent feature to display and it makes reading better.
 One thing that should never be stored is the project itself.
+
+# Material Design
+Hex colour I chose to use:
+      Primary – Magenta: #A900A9
+      Tertiary – Violet: #7D00FA
+
+For a portfolio showcasing the projects I worked on, I thought this colour represented the formal structure and nature of what I want to display to the user
