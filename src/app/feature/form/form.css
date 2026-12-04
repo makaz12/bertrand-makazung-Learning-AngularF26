@@ -3,4 +3,10 @@ label, button{
   margin: 1.03rem;
 }
 
+mat-form-field{
+  display: block;
+}
 
+form{
+  width: 60%;
+}
