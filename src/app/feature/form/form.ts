@@ -131,6 +131,7 @@ export class Form {
     // checks if an existing project is selected
     if (existingProject) {
       this.service.updateProject(Number(existingProject.id), projectData);
+      this.onComplete('Project updated')
     } else {
       this.service.addProject({
         html_url: '',
@@ -138,7 +139,7 @@ export class Form {
         id: nextId,
         ...projectData,
       });
-
+      this.onComplete('Project added')
     }
     this.projectForm.reset();
 

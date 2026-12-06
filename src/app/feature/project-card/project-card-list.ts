@@ -15,6 +15,7 @@ import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { httpResource } from '@angular/common/http';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { Project } from '../../shared/models/project';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 
 @Component({
@@ -49,6 +50,9 @@ export class ProjectCardList {
 
   date = Date.now();
 
+  //snackBAr
+  private snackBar = inject(MatSnackBar);
+
   //pagination
   pageIndex = signal(0);
   pageSize = signal(20);
@@ -79,6 +83,8 @@ export class ProjectCardList {
   //event handler reads from project item
   protected handleEvent(event: ContentEvent) {
     this.projectService.removeProject(event.id);
+
+    this.snackBar.open('Projedt  removed', 'OK', {duration: 2500})
   }
 
   protected readonly form = form;

@@ -5,6 +5,7 @@ import { Project } from '../../shared/models/project';
 import { timeInterval } from 'rxjs';
 import { HighLight } from '../../shared/directives/highLight/high-light';
 import { SavedService } from '../../shared/savedService/saved-service';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-project-detail',
@@ -23,6 +24,9 @@ export class ProjectDetail implements OnInit, OnDestroy {
 
   //saved detail
   readonly saved = inject(SavedService)
+
+  //snackbar
+  private snackBar = inject(MatSnackBar);
 
   detail = computed(() => this.service.projectList().find((b) => b.id === this.projectId()));
 
@@ -54,7 +58,11 @@ export class ProjectDetail implements OnInit, OnDestroy {
     }
   }
 
-  isSaved(){
-
+  toggleSaved(id: string){
+    const isSaved = this.saved.isSaved(id);
+    this.saved.toggleId(id)
+    this.snackBar.open(
+      isSaved ? 'Project unsaved'  : 'Project save', 'OK', {duration: 3500}
+    )
   }
 }
