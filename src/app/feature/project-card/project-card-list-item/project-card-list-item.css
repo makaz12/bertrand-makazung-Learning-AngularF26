@@ -43,14 +43,16 @@ status{
 
 #statusIP{
   background-color: orange;
-  display: inline-block;
+  display: inline;
+  margin: 1rem;
   border-radius: 0.3rem;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
 #statusCP{
   background-color: green;
-  display: inline-block;
+  display: inline;
+  margin: 1rem;
   border-radius: 0.3rem;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }

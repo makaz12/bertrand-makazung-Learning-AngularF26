@@ -84,7 +84,7 @@
 
 
 
-  <button matButton="filled" type="submit" [disabled]="projectForm.invalid">
+  <button matButton="filled" type="submit" (complete)="onComplete('Project added')" [disabled]="projectForm.invalid">
     @if(!project()){
       Add project
     } @else {

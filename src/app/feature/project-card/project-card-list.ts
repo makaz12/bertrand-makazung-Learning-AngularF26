@@ -9,10 +9,23 @@ import { LoadingService } from '../../shared/loadingService/loading-service';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { PreferedService } from '../../shared/preferedService/prefered-service';
 import { HighLight } from '../../shared/directives/highLight/high-light';
+import { MatToolbar } from '@angular/material/toolbar';
+import { MatButton, MatIconButton } from '@angular/material/button';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
 
 
 @Component({
-  imports: [ProjectCardListItem, RouterLink, DatePipe, DecimalPipe, HighLight],
+  imports: [
+    ProjectCardListItem,
+    RouterLink,
+    DatePipe,
+    DecimalPipe,
+    HighLight,
+    MatToolbar,
+    MatButton,
+    MatIconButton,
+    MatProgressSpinner,
+  ],
 
   selector: 'app-project-card',
   styleUrl: './project-card.css',

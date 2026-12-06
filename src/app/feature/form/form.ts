@@ -13,6 +13,7 @@ import { ValidationError } from '@angular/forms/signals';
 import { MatError, MatFormField, MatHint, MatInput, MatLabel } from '@angular/material/input';
 import { MatOption, MatSelect } from '@angular/material/select';
 import { MatButton } from '@angular/material/button';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   imports: [
@@ -35,6 +36,7 @@ export class Form {
   private fb = inject(FormBuilder).nonNullable;
   private service = inject(ProjectService);
   readonly projectId = input<string>(); // private project = inject();
+  private snackBar = inject(MatSnackBar);
 
   // project = this.service.projectList;
 
@@ -136,10 +138,15 @@ export class Form {
         id: nextId,
         ...projectData,
       });
+
     }
     this.projectForm.reset();
 
     console.log(value);
+  }
+
+  onComplete(text: string){
+    this.snackBar.open('Project created', 'OK', { duration: 2000 });
   }
 
   // protected readonly onsubmit = onsubmit;

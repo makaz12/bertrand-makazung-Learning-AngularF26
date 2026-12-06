@@ -11,19 +11,26 @@
 
       <p>{{project().description | descShort: 50}}</p>
 
-
-
-      <a [routerLink]="['/project/edit', project().id]">Edit</a>
-
-<!--      <app-project-detail [projectId]="project().id"></app-project-detail>-->
-      @switch (project().status){
-
-        @case ("in-progress"){<span id="statusIP">{{project().status}}</span>}
-        @default {<span id="statusCP">{{project().status}}</span>}
+      @if(Number(project().id)%2){
+        <span matBadge="in-progress" id="statusIP">{{project().status}}</span>
+      } @else{
+        <span matBadge="complete" id="statusCP">{{project().status}}</span>
       }
 
-      <button type="button" appRemove="Delete this project?" (confirmed)="toggle()" class="remove">remove</button>
-      <a [routerLink]="['/project', project().id]">View More</a>
+      <div class="utilities">
+        <a matButton="outlined" [routerLink]="['/project/edit', project().id]">Edit</a>
 
+  <!--      <app-project-detail [projectId]="project().id"></app-project-detail>-->
+
+  <!--      @switch (project().status){-->
+  <!--        -->
+
+  <!--        @case ("in-progress"){}-->
+  <!--&lt;!&ndash;        @default {<span matBadge="complete" id="statusCP">{{project().status}}</span>}&ndash;&gt;-->
+  <!--      }-->
+
+        <button matButton="filled" type="button" appRemove="Delete this project?" (confirmed)="toggle()" class="remove">remove</button>
+        <a [routerLink]="['/project', project().id]">View More</a>
+      </div>
 
     </div>

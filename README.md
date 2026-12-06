@@ -119,3 +119,8 @@ Hex colour I chose to use:
       Tertiary – Violet: #7D00FA
 
 For a portfolio showcasing the projects I worked on, I thought this colour represented the formal structure and nature of what I want to display to the user
+
+# Material Section
+mat-toolbar: used in the project-card-list component
+mat-button: used in the project-card-list, project-card-list-item and in the form
+snack-bar: used in the form to confirm a project was added
