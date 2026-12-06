@@ -1,24 +1,27 @@
 
-<main [style.background-color]="preferenceService.backgroundColour()">
-  <h2 class="title">My Projects</h2>
 
-  <a [routerLink]="['/form']">Add project</a>
 
-  <button class="edit" (click)="guard.change()">
+
+
+
+  <mat-toolbar>
+    <a matButton="elevated" [routerLink]="['/form']">Add project</a>
+  <button matButton="elevated" class="edit" (click)="guard.change()">
     @if (guard.guardEnabled()) {
       Block edit
     } @else {
       Allow edit
     }
   </button>
+  </mat-toolbar>
 
   <div [style.background-color]="preferenceService.backgroundColour()">
 
-    <button (click)="preferenceService.changeBackground('yellow')">
+    <button matButton="tonal" (click)="preferenceService.changeBackground('yellow')">
       Yellow Background
     </button>
 
-    <button (click)="preferenceService.changeBackground('white')">
+    <button matButton="tonal" (click)="preferenceService.changeBackground('white')">
       Default Background
     </button>
 
@@ -27,7 +30,7 @@
   <span id="date">{{date | date}}</span>
 
   @if (loadingService.isLoading()) {
-    <span>Loading...</span>
+    <mat-progress-spinner>Loading...</mat-progress-spinner>
   }
 
 
@@ -39,7 +42,7 @@
 
   } @else {
     @for (
-      project of projectList();
+      project of projects.value();
       track project.id;
       let odd = $odd;
       let even = $even;
@@ -62,10 +65,20 @@
       >
       </app-project-card-list-item>
 
+
+
     } @empty {
       <p>There are no available projects</p>
     }
   }
+  <mat-paginator
+    [length]="total()"
+    [pageIndex]="pageIndex()"
+    [pageSize]="pageSize()"
+    [pageSizeOptions]="[5, 10, 15, 20]"
+    [showFirstLastButtons]="true"
+    (page)="onPage($event)"
+    aria-label="Select page of projects" />
 
   <div class="status-count">
     <p>{{ projectService.completedMessage() }}</p>
@@ -73,4 +86,4 @@
     <p>{{ projectService.displayUrl() }}</p>
     <h3>All change are saved on this device only</h3>
   </div>
-</main>
+

@@ -1,4 +1,6 @@
-import { Directive, input, output } from '@angular/core';
+import { Directive, inject, input, output } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
+import { ConfirmDialog } from '../../../feature/confirmDialog/confirm-dialog/confirm-dialog';
 
 @Directive({
   selector: '[appRemove]',
@@ -10,9 +12,16 @@ export class Remove {
   message = input('', { alias: 'appRemove' });
   protected confirmed = output();
 
+  private dialog = inject(MatDialog);
+
   ask(){
-    if(confirm(this.message())){
-      this.confirmed.emit()
-    }
+    this.dialog.open(ConfirmDialog, {
+      data: this.message()
+    }).afterClosed().subscribe(result =>{
+      if (confirm(this.message())) {
+        this.confirmed.emit();
+      }
+    })
+
   }
 }

@@ -20,7 +20,7 @@
   }
 
   @if(detail(); as p){
-  <button type="button" (click)="saved.toggleId(p.id)">
+  <button type="button" (click)="toggleSaved(p.id)">
     {{ saved.isSaved(p.id) ? 'Unsave' : 'Save' }}
   </button>
   }

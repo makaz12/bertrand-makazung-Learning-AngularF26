@@ -10,18 +10,33 @@ import {
 } from '@angular/forms';
 import { ProjectService } from '../../shared/services/project-service';
 import { ValidationError } from '@angular/forms/signals';
+import { MatError, MatFormField, MatHint, MatInput, MatLabel } from '@angular/material/input';
+import { MatOption, MatSelect } from '@angular/material/select';
+import { MatButton } from '@angular/material/button';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [
+    ReactiveFormsModule,
+    MatFormField,
+    MatLabel,
+    MatInput,
+    MatSelect,
+    MatOption,
+    MatHint,
+    MatError,
+    MatButton,
+  ],
   selector: 'app-form',
   styleUrl: './form.css',
   templateUrl: './form.html',
 })
 export class Form {
-  firstField = viewChild<ElementRef<HTMLInputElement>>('firstField')
+  firstField = viewChild<ElementRef<HTMLInputElement>>('firstField');
   private fb = inject(FormBuilder).nonNullable;
   private service = inject(ProjectService);
   readonly projectId = input<string>(); // private project = inject();
+  private snackBar = inject(MatSnackBar);
 
   // project = this.service.projectList;
 
@@ -55,14 +70,14 @@ export class Form {
           ...project,
           languages: project.languages.join(', '),
           tools: project.tools.join(', '),
-          skills: project.skills.join(', ')
-          })
+          skills: project.skills.join(', '),
+        });
       }
     });
     //use afteNextRender because even though the element is created, thr focus cannot be applied until it is rendered on the screen
-    afterNextRender(() =>{
+    afterNextRender(() => {
       this.firstField()?.nativeElement.focus();
-    })
+    });
   }
 
   //checks that the user does not enter an input that is not accepted
@@ -116,16 +131,23 @@ export class Form {
     // checks if an existing project is selected
     if (existingProject) {
       this.service.updateProject(Number(existingProject.id), projectData);
+      this.onComplete('Project updated')
     } else {
       this.service.addProject({
-        html_url: "", private: false,
+        html_url: '',
+        private: false,
         id: nextId,
-        ...projectData
+        ...projectData,
       });
+      this.onComplete('Project added')
     }
     this.projectForm.reset();
 
     console.log(value);
+  }
+
+  onComplete(text: string){
+    this.snackBar.open('Project created', 'OK', { duration: 2000 });
   }
 
   // protected readonly onsubmit = onsubmit;

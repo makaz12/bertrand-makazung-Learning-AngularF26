@@ -1,12 +1,38 @@
-<div >
-<router-outlet></router-outlet>
-@if(errorService.error(); as message){
-  <div>
-    <p>{{message}}</p>
 
-    <button type="button", (click)="errorService.clearError()">
-      Stop
-    </button>
-  </div>
-}
+<main [style.background-color]="preferenceService.backgroundColour()"><div>
+  <h2 class="title">My Projects</h2>
+  <mat-sidenav-container>
+    <mat-sidenav #drawer mode="over">
+      <mat-nav-list>
+        <a mat-list-item routerLink="/projects" (click)="drawer.close()">Projects</a>
+        <a mat-list-item routerLink="/form" (click)="drawer.close()">Add Project</a>
+      </mat-nav-list>
+    </mat-sidenav>
+
+    <mat-sidenav-content>
+      <mat-toolbar color="primary">
+        <span class="space"></span>
+
+        @if(isHandset()){
+          <button matIconButton (click)="drawer.toggle()">
+            <mat-icon>menu</mat-icon>
+          </button>
+        } @else {
+          <a mat-button routerLink="/projects">Projecta</a>
+          <a mat-button routerLink="/form">Add Project</a>
+        }
+      </mat-toolbar>
+      <router-outlet></router-outlet>
+      @if(errorService.error(); as message){
+        <div>
+          <p>{{message}}</p>
+
+          <button type="button", (click)="errorService.clearError()">
+            Stop
+          </button>
+        </div>
+      }
+    </mat-sidenav-content>
+  </mat-sidenav-container>
 </div>
+</main>

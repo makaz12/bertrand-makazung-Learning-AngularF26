@@ -1,67 +1,95 @@
 <form [formGroup] = "projectForm" (ngSubmit)="onSubmit()">
-  <label>Name: <input #firstField formControlName="name" placeholder="Name"/></label>
-  <label>Image Path: <input formControlName="imagePath" placeholder="ImagePath"/></label>
-  <label>Video Path: <input formControlName="videoPath" placeholder="VideoPath"/></label>
-  <label>Description: <input formControlName="description" placeholder="description"/></label>
-  <label>Programming Language: <input formControlName="languages" placeholder="programmingLanguage"/></label>
-  <label>Tools: <input formControlName="tools" placeholder="Tools"/></label>
-  <label>Skills<input formControlName="skills" placeholder="Skills"/></label>
-  <label>Status<select formControlName="status">
-    <option value="in-progress">In-progress</option>
-    <option value="completed">Completed</option>
-  </select>
-  </label>
+  <mat-form-field appearance="outline">
+  <mat-label>Name: </mat-label>
+    <input matInput #firstField formControlName="name" placeholder="Name"/>
 
+    @if (
+      projectForm.controls.name.hasError('required')
+      ) {
+      <mat-error>The name is required</mat-error>
+    } @else if (projectForm.hasError('unambiguousRole')){
+    <mat-error>Cannot use the name of a project as a description</mat-error>
+  }
+  </mat-form-field>
+  <mat-form-field>
+  <mat-label>Image Path: </mat-label>
+    <input matInput formControlName="imagePath" placeholder="ImagePath"/>
+
+
+  </mat-form-field>
+  <mat-form-field>
+  <mat-label>Video Path: </mat-label>
+    <input matInput formControlName="videoPath" placeholder="VideoPath"/>
+    @if (
+      projectForm.controls.imagePath.hasError('invalid')
+      ) {
+      <mat-error>The image path is required</mat-error>
+    }
+  </mat-form-field>
+  <mat-form-field>
+  <mat-label>Description: </mat-label>
+    <input matInput formControlName="description" placeholder="description"/>
+    <mat-hint>The description of the project cannot match its name</mat-hint>
+    @if (
+      projectForm.controls.description.hasError('required')
+      ) {
+      <mat-error>The description is required</mat-error>
+    }
+  </mat-form-field>
+  <mat-form-field>
+  <mat-label>Programming Language: </mat-label>
+    <input matInput formControlName="languages" placeholder="programmingLanguage"/>
   @if (
-    projectForm.controls.name.touched &&
-    projectForm.controls.name.hasError('required')
-    ) {
-    <p>The name is required</p>
-  } @else if (projectForm.hasError('unambiguousRole') && (projectForm.touched || projectForm.dirty)){
-    <p>Cannot use the name of a project as a description</p>
-  }
-  @else if (
-    projectForm.controls.description.touched &&
-    projectForm.controls.description.hasError('required')
-    ) {
-    <p>The description is required</p>
-  }
-  @else if (
-    projectForm.controls.imagePath.touched &&
-    projectForm.controls.imagePath.hasError('invalid')
-    ) {
-    <p>The image path is required</p>
-  }
-  @else if (
-    projectForm.controls.videoPath.touched &&
-    projectForm.controls.videoPath.hasError('invalid')
-    ) {
-    <p>The video path is required</p>
-  }
-  @else if (
-    projectForm.controls.languages.touched &&
     projectForm.controls.languages.hasError('required')
     ) {
-    <p>The programming languages field is required</p>
+    <mat-error>The programming languages field is required</mat-error>
   }
-  @else if (
-    projectForm.controls.tools.touched &&
-    projectForm.controls.tools.hasError('required')
-    ) {
-    <p>The tools field is required</p>
-  }
-  @else if (
-    projectForm.controls.skills.touched &&
-    projectForm.controls.skills.hasError('required')
-    ) {
-    <p>The skills field is required</p>
-  }
+  </mat-form-field>
+  <mat-form-field>
+  <mat-label>Tools: </mat-label>
+    <input matInput formControlName="tools" placeholder="Tools"/>
+    @if (
+      projectForm.controls.tools.hasError('required')
+      ) {
+      <mat-error>The tools field is required</mat-error>
+    }
+  </mat-form-field>
+  <mat-form-field>
+  <mat-label>Skills: </mat-label>
+    <input matInput formControlName="skills" placeholder="Skills"/>
+    @if (
+      projectForm.controls.skills.hasError('required')
+      ) {
+      <mat-error>The skills field is required</mat-error>
+    }
+  </mat-form-field>
+  <mat-form-field>
+  <mat-label>Status
+  </mat-label>
+    <mat-select formControlName="status">
+      <mat-option value="in-progress">In-progress</mat-option>
+      <mat-option value="completed">Completed</mat-option>
+    </mat-select>
+  </mat-form-field>
 
-  <button type="submit" [disabled]="projectForm.invalid">
+
+
+
+<!--  @else if (-->
+<!--    projectForm.controls.videoPath.hasError('invalid')-->
+<!--    ) {-->
+<!--    <mat-error>The video path is required</mat-error>-->
+<!--  }-->
+
+
+
+
+  <button matButton="filled" type="submit" (complete)="onComplete('Project added')" [disabled]="projectForm.invalid">
     @if(!project()){
       Add project
     } @else {
       Save changes
     }
   </button>
+
 </form>
