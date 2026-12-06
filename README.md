@@ -125,6 +125,7 @@ mat-toolbar: used in the project-card-list component
 mat-button: used in the project-card-list, project-card-list-item and in the form
 snack-bar: used in the form to confirm a project was added
 Pagination: used in the project-card-list
+Confirm Dialog 
 
 # Pagination
 Approach used: Server side

@@ -1,15 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&display=swap');
 
-main {
-  width: 50%;
-  margin: 2rem auto;
-  border: 2px solid #000;
-  border-radius: 0.75rem;
-  background: var(--mat-sys-primary-container);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  overflow: hidden;
-  font-family: 'Inter', sans-serif;
-}
+
 
 h3 {
   font-family: 'Space Grotesk', sans-serif;
@@ -22,15 +13,7 @@ h3 {
   float: right;
 }
 
-.title {
-  text-align: center;
-  background-color: #ff5b5b;
-  color: white;
-  margin: 0;
-  padding: 1rem;
-  font-family: 'Unbounded', sans-serif;
-  letter-spacing: 1px;
-}
+
 
 app-project-card-list-item {
   display: block;

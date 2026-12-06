@@ -16,6 +16,12 @@ import { httpResource } from '@angular/common/http';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { Project } from '../../shared/models/project';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatIcon } from '@angular/material/icon';
+import { MatListItem, MatNavList } from '@angular/material/list';
+import { MatSidenav, MatSidenavContainer, MatSidenavContent } from '@angular/material/sidenav';
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { map } from 'rxjs';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 
 @Component({
@@ -30,6 +36,12 @@ import { MatSnackBar } from '@angular/material/snack-bar';
     MatIconButton,
     MatProgressSpinner,
     MatPaginator,
+    MatIcon,
+    MatListItem,
+    MatNavList,
+    MatSidenav,
+    MatSidenavContainer,
+    MatSidenavContent,
   ],
 
   selector: 'app-project-card',
@@ -49,6 +61,8 @@ export class ProjectCardList {
   loadingService = inject(LoadingService);
 
   date = Date.now();
+
+
 
   //snackBAr
   private snackBar = inject(MatSnackBar);
@@ -84,8 +98,10 @@ export class ProjectCardList {
   protected handleEvent(event: ContentEvent) {
     this.projectService.removeProject(event.id);
 
-    this.snackBar.open('Projedt  removed', 'OK', {duration: 2500})
+    this.snackBar.open('Projedt  removed', 'OK', { duration: 2500 });
   }
 
   protected readonly form = form;
+
+
 }
