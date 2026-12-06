@@ -124,3 +124,8 @@ For a portfolio showcasing the projects I worked on, I thought this colour repre
 mat-toolbar: used in the project-card-list component
 mat-button: used in the project-card-list, project-card-list-item and in the form
 snack-bar: used in the form to confirm a project was added
+Pagination: used in the project-card-list
+
+# Pagination
+Approach used: Server side
+Github supports pagination though the repo endpoint returns an array and not an object containing the total

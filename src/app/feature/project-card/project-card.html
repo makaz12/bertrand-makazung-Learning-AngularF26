@@ -41,7 +41,7 @@
 
   } @else {
     @for (
-      project of projectList();
+      project of projects.value();
       track project.id;
       let odd = $odd;
       let even = $even;
@@ -64,10 +64,20 @@
       >
       </app-project-card-list-item>
 
+
+
     } @empty {
       <p>There are no available projects</p>
     }
   }
+  <mat-paginator
+    [length]="total()"
+    [pageIndex]="pageIndex()"
+    [pageSize]="pageSize()"
+    [pageSizeOptions]="[5, 10, 15, 20]"
+    [showFirstLastButtons]="true"
+    (page)="onPage($event)"
+    aria-label="Select page of projects" />
 
   <div class="status-count">
     <p>{{ projectService.completedMessage() }}</p>
